@@ -1,28 +1,31 @@
 ---
 name: Change Request
-about: Đềxuất thay đổi một yêu cầu đã được phê duyệt
+about: Đề xuất thay đổi một yêu cầu đã được phê duyệt
 title: '[CR] '
 labels: ['change-request']
 assignees: ''
 ---
+
 ## Yêu cầu bị ảnh hưởng
 - UC/FEAT ID:
+
 ## Mô tả thay đổi
 <!-- Thay đổi từ A → B -->
+
 ## Lý do thay đổi
 <!-- Tại sao cần thay đổi? -->
+
 ## Phân tích tác động (Impact Analysis)
-- [ ] A
-̉nh hưởng đến yêu cầu khác: <!-- liệt kê -->
-- [ ] A
-̉nh hưởng đến thiết kế: <!-- có/không -->
-- [ ] A
-̉nh hưởng đến test case: <!-- có/không -->
+- [ ] Ảnh hưởng đến yêu cầu khác: <!-- liệt kê -->
+- [ ] Ảnh hưởng đến thiết kế: <!-- có/không -->
+- [ ] Ảnh hưởng đến test case: <!-- có/không -->
 - [ ] Tác động đến lịch trình: <!-- ước tính -->
-## Đềxuất
+
+## Đề xuất
 - [ ] Chấp nhận
 - [ ] Từ chối
 - [ ] Hoãn đến phiên bản sau
+
 ## Quyết định của CCB
 <!-- Điền sau khi CCB họp -->
 - Người phê duyệt:
