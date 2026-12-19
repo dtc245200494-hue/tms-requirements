@@ -42,6 +42,8 @@
 ---
 
 ## Liên kết nhanh
+
+### GitHub Issues & Projects (Mục 5.3)
 - 📋 [Kanban Board — TMS Requirement Tracker](https://github.com/users/dtc245200494-hue/projects/1)
 - 📝 [Tạo yêu cầu mới (Issue Templates)](https://github.com/dtc245200494-hue/tms-requirements/issues/new/choose)
 - 🗂️ [Danh sách toàn bộ Issues (28 yêu cầu)](https://github.com/dtc245200494-hue/tms-requirements/issues)
@@ -49,3 +51,9 @@
 - 🏷️ [Bộ Labels chuẩn hóa (22 nhãn)](https://github.com/dtc245200494-hue/tms-requirements/labels)
 - 🔗 [Traceability Matrix (NEED → FEAT → UC → SUPL)](docs/TRACEABILITY.md)
 - ⚙️ [GitHub Actions Workflows](https://github.com/dtc245200494-hue/tms-requirements/actions)
+
+### Jira Cloud — `TMS — Quản lý Đào tạo` (Mục 5.4)
+- 📌 [Jira Board — TMS (RE Lifecycle 7 trạng thái)](https://nhom02.atlassian.net/jira/core/projects/TMS/board)
+- 📄 [Jira List — Toàn bộ 20 Issues (3 Epic, 5 FEAT, 7 UC, 4 SUPL, 1 CR)](https://nhom02.atlassian.net/jira/core/projects/TMS/list)
+- 📊 [Jira Dashboard — TMS RE Dashboard (5 Gadgets)](https://nhom02.atlassian.net/jira/dashboards/10001)
+- 🔍 [Jira JQL Filters — 6 bộ lọc & kiểm tra Traceability GAP](https://nhom02.atlassian.net/jira/filters)
