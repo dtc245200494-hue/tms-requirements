@@ -1,0 +1,72 @@
+name: Check Traceability
+
+on:
+  schedule:
+    - cron: '0 9 * * 1' # 9h sáng thứ Hai hàng tuần
+  workflow_dispatch: # Cho phép chạy thủ công
+
+permissions:
+  issues: read
+  contents: read
+
+jobs:
+  check-gaps:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check Traceability Coverage & Find Gaps
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          echo "=== 1. Kiểm tra UC không liên kết FEAT ==="
+          ORPHAN_UC=$(gh issue list --state all --limit 100 --label "use-case" \
+            --json number,title,body \
+            --jq '.[] | select(.body | test("FEAT ID:") | not) | "- UC #\(.number): \(.title)"')
+
+          if [ -z "$ORPHAN_UC" ]; then
+            echo "✅ Không có UC nào thiếu liên kết FEAT ID."
+          else
+            echo "⚠️ Phát hiện UC thiếu FEAT ID:"
+            echo "$ORPHAN_UC"
+          fi
+
+          echo ""
+          echo "=== 2. Kiểm tra SUPL không liên kết FEAT/UC ==="
+          ORPHAN_SUPL=$(gh issue list --state all --limit 100 --label "non-functional" \
+            --json number,title,body \
+            --jq '.[] | select((.body | test("FEAT ID:") | not) or (.body | test("UC liên quan:") | not)) | "- SUPL #\(.number): \(.title)"')
+
+          if [ -z "$ORPHAN_SUPL" ]; then
+            echo "✅ Không có SUPL nào thiếu liên kết FEAT/UC."
+          else
+            echo "⚠️ Phát hiện SUPL thiếu liên kết:"
+            echo "$ORPHAN_SUPL"
+          fi
+
+          echo ""
+          echo "=== 3. Kiểm tra FEAT không liên kết NEED ==="
+          ORPHAN_FEAT=$(gh issue list --state all --limit 100 --label "feature" \
+            --json number,title,body \
+            --jq '.[] | select(.body | test("NEED ID:") | not) | "- FEAT #\(.number): \(.title)"')
+
+          if [ -z "$ORPHAN_FEAT" ]; then
+            echo "✅ Không có FEAT nào thiếu liên kết NEED ID."
+          else
+            echo "⚠️ Phát hiện FEAT thiếu NEED ID:"
+            echo "$ORPHAN_FEAT"
+          fi
+
+          {
+            echo "## 🔗 Báo cáo Kiểm tra Traceability — Dự án TMS"
+            echo ""
+            echo "| Kiểm tra | Kết quả |"
+            echo "|----------|---------|"
+            echo "| UC thiếu FEAT ID | $([ -z "$ORPHAN_UC" ] && echo '✅ 0 GAP' || echo '⚠️ Có GAP') |"
+            echo "| SUPL thiếu FEAT/UC | $([ -z "$ORPHAN_SUPL" ] && echo '✅ 0 GAP' || echo '⚠️ Có GAP') |"
+            echo "| FEAT thiếu NEED ID | $([ -z "$ORPHAN_FEAT" ] && echo '✅ 0 GAP' || echo '⚠️ Có GAP') |"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+          if [ -n "$ORPHAN_UC" ] || [ -n "$ORPHAN_SUPL" ] || [ -n "$ORPHAN_FEAT" ]; then
+            echo "::warning::Phát hiện GAP trong ma trận traceability. Vui lòng rà soát các issue được liệt kê ở trên."
+          fi
